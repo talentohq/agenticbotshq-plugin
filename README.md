@@ -1,0 +1,1 @@
+# agenticbotshq-plugin
