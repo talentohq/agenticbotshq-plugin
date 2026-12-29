@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agenticbotshq",
+  "version": "1.0.0",
+  "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to your AI bot.",
+  "author": {
+    "name": "TalentoHQ",
+    "email": "info@talentohq.com",
+    "url": "https://agenticbotshq.com/"
+  },
+  "homepage": "https://agenticbotshq.com/",
+  "repository": "https://github.com/talentohq/agenticbotshq-plugin",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "invoicing",
+    "expenses",
+    "projects",
+    "booking",
+    "documents",
+    "time-tracking",
+    "small-business"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AgenticBotsHQ",
+        "shortDescription": "Clients, invoices, expenses, projects, bookings, and hours, handled by your bot",
+        "longDescription": "Connect AgenticBotsHQ so your bot can add clients and contacts, track leads and proposals, prepare draft invoices and show you the totals before anything is issued, log expenses and supplier bills, organize projects and tasks, book appointments on your booking calendars, file documents you attach in chat, and record working hours. Your bot shows a preview before saving changes and waits for your OK before issuing an invoice or emailing a guest.",
+        "developerName": "TalentoHQ",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://agenticbotshq.com/",
+        "privacyPolicyURL": "https://agenticbotshq.com/privacy/",
+        "termsOfServiceURL": "https://agenticbotshq.com/terms/",
+        "defaultPrompt": [
+          "Add Lena Vogel as a client.",
+          "Draft an invoice for 6 hours of design for Marta and show me the totals.",
+          "Which proposals are still waiting for an answer?"
+        ],
+        "brandColor": "#4f3bff",
+        "composerIcon": "./assets/icon-512.png",
+        "logo": "./assets/icon-512.png"
+      }
+    }
+  }
+}

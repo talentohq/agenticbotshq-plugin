@@ -1,0 +1,31 @@
+{
+  "name": "agenticbotshq",
+  "displayName": "AgenticBotsHQ",
+  "version": "1.0.0",
+  "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to Claude. Connects to the hosted AgenticBotsHQ server.",
+  "author": {
+    "name": "TalentoHQ",
+    "email": "info@talentohq.com",
+    "url": "https://agenticbotshq.com/"
+  },
+  "homepage": "https://agenticbotshq.com/",
+  "repository": "https://github.com/talentohq/agenticbotshq-plugin",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "invoicing",
+    "expenses",
+    "projects",
+    "booking",
+    "documents",
+    "time-tracking",
+    "small-business"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "icon": "./assets/icon-512.png",
+  "documentationUrl": "https://agenticbotshq.com/setup/",
+  "supportUrl": "https://agenticbotshq.com/support/",
+  "privacyPolicyUrl": "https://agenticbotshq.com/privacy/",
+  "termsOfServiceUrl": "https://agenticbotshq.com/terms/"
+}

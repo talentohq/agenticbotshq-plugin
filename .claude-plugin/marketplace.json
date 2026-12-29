@@ -1,0 +1,28 @@
+{
+  "name": "agenticbotshq",
+  "description": "AgenticBotsHQ plugin for Claude: clients, invoices, expenses, proposals, projects, appointments, documents, and hours.",
+  "owner": {
+    "name": "TalentoHQ",
+    "email": "info@talentohq.com",
+    "url": "https://agenticbotshq.com/"
+  },
+  "plugins": [
+    {
+      "name": "agenticbotshq",
+      "source": "./",
+      "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to Claude.",
+      "version": "1.0.0",
+      "author": {
+        "name": "TalentoHQ"
+      },
+      "homepage": "https://agenticbotshq.com/",
+      "license": "MIT",
+      "keywords": [
+        "crm",
+        "invoicing",
+        "expenses",
+        "small-business"
+      ]
+    }
+  ]
+}

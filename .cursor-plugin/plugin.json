@@ -1,0 +1,25 @@
+{
+  "name": "agenticbotshq",
+  "version": "1.0.0",
+  "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to your bot. Connects to the hosted AgenticBotsHQ server.",
+  "author": {
+    "name": "TalentoHQ",
+    "email": "info@talentohq.com"
+  },
+  "homepage": "https://agenticbotshq.com/",
+  "repository": "https://github.com/talentohq/agenticbotshq-plugin",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "invoicing",
+    "expenses",
+    "projects",
+    "booking",
+    "documents",
+    "time-tracking",
+    "small-business"
+  ],
+  "logo": "assets/icon.svg",
+  "skills": "skills/",
+  "mcpServers": ".mcp.json"
+}

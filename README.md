@@ -1,1 +1,67 @@
-# agenticbotshq-plugin
+# AgenticBotsHQ
+
+Run your business by talking to your bot. AgenticBotsHQ gives freelancers, sole traders, and small businesses under 10 people one place for clients, invoices, expenses, proposals, projects, appointments, documents, and hours. Your bot does the admin in any language, shows you a preview before it saves changes, and waits for your OK before an invoice is issued.
+
+You can start with a 14-day free trial and no credit card. After that it costs €10 a month or €100 a year, flat. There are no AI charges, because you bring the bot you already use.
+
+## What your bot can do
+
+- **Clients and contacts (CRM):** add and update clients and contacts, keep leads moving, add notes, and see today's follow-ups.
+- **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft, look up invoices and who has paid, and issue a draft only after you confirm.
+- **Expenses and suppliers:** log expenses with the receipt you attached, record supplier bills, and keep purchase orders.
+- **Proposals:** log a proposal as a deal with the client and amount, update it, see which proposals are still open, mark it won or lost, and turn a won deal into a draft invoice. Formatted quote PDFs and quote editing stay in the web app.
+- **Projects and tasks:** create projects, add tasks and deadlines, and keep a private to-do list.
+- **Appointments:** check free slots on your existing booking calendars, book an appointment, and approve, decline, or cancel one after you confirm. Setting up booking calendars and booking links is done in the web app.
+- **Documents:** file a PDF or image you attach in the chat, with a clear name and category.
+- **Time tracking:** clock in and out and review recorded hours.
+
+## Connect your bot
+
+The hosted connection is the default. It works with hosted bots that cannot install anything on your computer.
+
+1. Add this address as a remote connection in your bot:
+
+   ```
+   https://mcp.talentohq.com/mcp
+   ```
+
+2. Your bot opens a sign-in page. If you already have an account, sign in and approve access.
+3. If you are new, create your account first at [talentohq.com/signup-redirect](https://talentohq.com/signup-redirect?locale=en). Enter your email and the 6-digit code sent to it, then add your business name and choose a password. After that, approve access and return to your bot.
+4. Ask your bot something simple, such as "Add Lena Vogel as a client."
+
+Step-by-step guides for each bot: [agenticbotshq.com/setup](https://agenticbotshq.com/setup/) and the bot-readable [setup.md](https://agenticbotshq.com/setup.md).
+
+### Install this plugin
+
+- **Claude Code:** add this repository as a marketplace, then install the plugin.
+
+  ```
+  claude plugin marketplace add talentohq/agenticbotshq-plugin
+  claude plugin install agenticbotshq@agenticbotshq
+  ```
+
+- **Agent Skills clients:** install the skill with `npx skills add talentohq/agenticbotshq-plugin`.
+- **OpenClaw:** install the skill from ClawHub once it is published there (slug `agenticbotshq`).
+
+The plugin adds the skill in [skills/agenticbotshq/SKILL.md](skills/agenticbotshq/SKILL.md) and points your bot at the hosted connection.
+
+## Optional: command-line tool
+
+If your bot runs on a Linux or macOS computer with terminal access, it can use the `talento` command-line tool instead. See [talentohq/talento-cli](https://github.com/talentohq/talento-cli). Most hosted bots should use the hosted connection above.
+
+## You stay in control
+
+Your bot shows the preview returned by AgenticBotsHQ before saving invoices, supplier bills, and purchase orders, and it reports the totals exactly as calculated. It asks for your explicit yes before issuing an invoice or approving, declining, or cancelling an appointment that emails a guest.
+
+## Help and policies
+
+- Support: [agenticbotshq.com/support](https://agenticbotshq.com/support/) or info@talentohq.com
+- Privacy: [agenticbotshq.com/privacy](https://agenticbotshq.com/privacy/)
+- Terms: [agenticbotshq.com/terms](https://agenticbotshq.com/terms/)
+- Security: [agenticbotshq.com/security](https://agenticbotshq.com/security/)
+
+## License
+
+MIT. See [LICENSE](LICENSE). The skill file `skills/agenticbotshq/SKILL.md` is also offered under MIT-0 when published on ClawHub.
+
+Powered by TalentoHQ
