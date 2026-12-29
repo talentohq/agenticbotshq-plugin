@@ -26,7 +26,7 @@ The hosted connection is the default. It works with hosted bots that cannot inst
    ```
 
 2. Your bot opens a sign-in page. If you already have an account, sign in and approve access.
-3. If you are new, create your account first at [talentohq.com/signup-redirect](https://talentohq.com/signup-redirect?locale=en). Enter your email and the 6-digit code sent to it, then add your business name and choose a password. After that, approve access and return to your bot.
+3. If you are new, create your account first at [talentohq.com/signup-redirect](https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots). Enter your email and the 6-digit code sent to it, then add your business name and choose a password. After that, approve access and return to your bot.
 4. Ask your bot something simple, such as "Add Lena Vogel as a client."
 
 Step-by-step guides for each bot: [agenticbotshq.com/setup](https://agenticbotshq.com/setup/) and the bot-readable [setup.md](https://agenticbotshq.com/setup.md).
