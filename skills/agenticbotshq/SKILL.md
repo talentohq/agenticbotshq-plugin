@@ -24,7 +24,7 @@ Product site and setup guide: https://agenticbotshq.com/ and https://agenticbots
 
 ### If the owner has no account yet
 
-- New accounts are created on the web: https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots (also `es`, `de`, `fr`, `it`). The owner enters an email address and the 6-digit code sent to it, then adds a business name and chooses a password.
+- New accounts are created on the web: https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots (also `es`, `de`, `fr`, `it`). The owner enters an email address. They continue to the next step and enter a business name and a password of at least 9 characters. They click "Start free trial". A 6-digit code is then emailed, and they enter it to confirm.
 - If you can fill in web forms, you may help, but ask the owner to choose the password and never repeat it back. Otherwise send the link and wait until the owner says the account is confirmed.
 - Then finish the access approval so the connection returns to this conversation.
 
