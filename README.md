@@ -1,8 +1,28 @@
 # AgenticBotsHQ
 
+[Start 14-day free trial](https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots)
+
 Run your business by talking to your bot. AgenticBotsHQ gives freelancers, sole traders, and small businesses under 10 people one place for clients, invoices, expenses, proposals, projects, appointments, documents, and hours. Your bot does the admin in any language, shows you a preview before it saves changes, and waits for your OK before an invoice is issued.
 
 You can start with a 14-day free trial and no credit card. After that it costs €10 a month or €100 a year, flat. There are no AI charges, because you bring the bot you already use.
+
+## See it in action
+
+These screens are examples with demo data.
+
+![Client proposals](assets/demo/card-crm-pipeline.png)
+
+Client proposals
+
+![An invoice draft you approve before it goes out](assets/demo/card-draft-invoice.png)
+
+An invoice draft you approve before it goes out
+
+![Booking calendar](assets/demo/card-booking-calendar.png)
+
+Booking calendar
+
+Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/agenticbotshq-plugin/blob/master/assets/demo/agenticbotshq-demo-en.mp4)
 
 ## What your bot can do
 
