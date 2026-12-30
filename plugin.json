@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "AgenticBotsHQ",
         "shortDescription": "Clients, invoices, expenses, projects, bookings, and hours, handled by your bot",
-        "longDescription": "Connect AgenticBotsHQ so your bot can add clients and contacts, track leads and proposals, prepare draft invoices and show you the totals before anything is issued, log expenses and supplier bills, organize projects and tasks, book appointments on your booking calendars, file documents you attach in chat, and record working hours. Your bot shows a preview before saving changes and waits for your OK before issuing an invoice or emailing a guest.",
+        "longDescription": "Connect AgenticBotsHQ so your bot can add clients and contacts, track leads and proposals, prepare draft invoices and show you the totals before anything is issued, log expenses and supplier bills, organize projects and tasks, book appointments on your booking calendars, file documents you attach in chat, and record working hours. Your bot shows a preview before saving invoices, supplier bills, and purchase orders, and waits for your OK before issuing an invoice.",
         "developerName": "TalentoHQ",
         "category": "Productivity",
         "capabilities": [
