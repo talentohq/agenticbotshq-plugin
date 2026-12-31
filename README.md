@@ -28,12 +28,12 @@ Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/a
 
 - **Clients and contacts (CRM):** add and update clients and contacts, keep leads moving, add notes, and see today's follow-ups.
 - **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft, look up invoices and who has paid, and issue a draft only after you confirm.
-- **Expenses and suppliers:** log expenses with the receipt you attached, record supplier bills, and keep purchase orders.
+- **Expenses and suppliers:** log expenses, record supplier bills, and keep purchase orders. A receipt can be attached when the chat host passes the file.
 - **Proposals:** log a proposal as a deal with the client and amount, update it, see which proposals are still open, mark it won or lost, and turn a won deal into a draft invoice. Formatted quote PDFs and quote editing stay in the web app.
 - **Projects and tasks:** create projects, add tasks and deadlines, and keep a private to-do list.
 - **Appointments:** check free slots on your existing booking calendars, book an appointment, and approve, decline, or cancel one after you confirm. Setting up booking calendars and booking links is done in the web app.
-- **Documents:** file a PDF or image you attach in the chat, with a clear name and category.
-- **Time tracking:** clock in and out and review recorded hours.
+- **Documents:** file a PDF or image when the chat host passes the attached file, with a clear name and category. Filed documents cannot be found or downloaded from chat.
+- **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned.
 
 ## Connect your bot
 
