@@ -2,7 +2,7 @@
 
 [Start 14-day free trial](https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots)
 
-Run your business by talking to your bot. AgenticBotsHQ gives freelancers, sole traders, and small businesses under 10 people one place for contacts, companies, deals, invoices, quotes, expenses, projects, bookings, and hours. The bot replies in the user's language. Some default labels in the app are still in Spanish. It shows you a preview before saving invoices and quotes, and waits for your OK before issuing an invoice or sending a quote acceptance link.
+Run your business by talking to your bot. AgenticBotsHQ gives freelancers, sole traders, and small businesses under 10 people one place for customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and hours. The bot replies in the user's language. Some default labels in the app are still in Spanish. It shows you a preview before saving invoices and quotes, and waits for your OK before issuing an invoice or sending a quote acceptance link.
 
 You can start with a 14-day free trial and no credit card. After that it costs €10 a month or €100 a year, flat. There are no AI charges, because you bring the bot you already use.
 
@@ -26,15 +26,15 @@ Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/a
 
 ## What your bot can do
 
-- **Contacts and companies:** add and update contacts and companies, add notes, and see today's follow-ups.
-- **Deals:** log a deal with the company and amount, update it and its lines, see which deals are still open, mark it won or lost, and turn a won deal into a draft invoice.
+- **Customers and contacts:** add and update customers and contacts, and add notes.
+- **Deals:** log a deal with the customer and amount, update it and its lines, see which deals are still open, mark it won or lost, and turn a won deal into a draft invoice.
 - **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft and its lines, download the invoice PDF, and issue a draft only after you confirm.
 - **Payments:** record a payment on an issued invoice.
-- **Quotes:** create and edit a quote, show you the preview, and download the quote PDF. Once the quote is approved, the client gets an acceptance link by email.
+- **Quotes:** create and edit a quote, show you the preview, and download the quote PDF. Once the quote is approved, the bot can send the client an acceptance link after you confirm.
 - **Expenses:** log expenses and list them.
-- **Projects and tasks:** create projects, add tasks and deadlines, mark a task done by moving it to the Completed list, and delete a project after you confirm.
+- **Projects and tasks:** create projects, add tasks, mark a task done by moving it to the Completed list, and delete a project after you confirm.
 - **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned. For very short work, log the time manually, because stopping a timer within the first minute can fail and lose the entry.
-- **Booking:** list existing calendars, check free slots, and book an appointment on an existing calendar. Booking uses the calendar name. Setting up booking calendars and booking links is done in the web app.
+- **Booking:** list existing calendars, check free slots, and book an appointment on an existing calendar. Booking uses the calendar name. The bot confirms before cancelling an appointment. Setting up booking calendars and booking links is done in the web app.
 - **Monthly summary:** issued sales, cash collected, unpaid and overdue invoices, quotes, expenses, and pipeline.
 
 ## Connect your bot
@@ -73,7 +73,7 @@ If your bot runs on a Linux or macOS computer with terminal access, it can use t
 
 ## You stay in control
 
-Your bot shows the preview returned by AgenticBotsHQ before saving invoices and quotes, and it reports the totals exactly as calculated. It asks for your explicit yes before issuing an invoice or sending a quote acceptance link.
+Your bot shows the preview returned by AgenticBotsHQ before saving invoices and quotes, and it reports the totals exactly as calculated. It asks for your explicit yes before issuing an invoice, sending a quote acceptance link, or cancelling an appointment.
 
 ## Help and policies
 
