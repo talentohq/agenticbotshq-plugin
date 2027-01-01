@@ -1,6 +1,6 @@
 {
   "name": "agenticbotshq",
-  "description": "AgenticBotsHQ plugin for Claude: clients, invoices, expenses, proposals, projects, appointments, documents, and hours.",
+  "description": "AgenticBotsHQ plugin for Claude: contacts, companies, deals, invoices, quotes, expenses, projects, bookings, and hours.",
   "owner": {
     "name": "TalentoHQ",
     "email": "info@talentohq.com",
@@ -10,8 +10,8 @@
     {
       "name": "agenticbotshq",
       "source": "./",
-      "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to Claude.",
-      "version": "1.2.0",
+      "description": "Run your contacts, companies, deals, invoices, quotes, expenses, projects, bookings, and hours by talking to Claude.",
+      "version": "1.2.2",
       "author": {
         "name": "TalentoHQ"
       },

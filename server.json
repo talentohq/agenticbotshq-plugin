@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.agenticbotshq/mcp",
   "title": "AgenticBotsHQ",
-  "description": "CRM, invoicing, expenses, proposals, projects, bookings, documents, and time tracking.",
-  "version": "1.2.0",
+  "description": "Contacts, companies, deals, invoices, quotes, expenses, projects, bookings, and time tracking.",
+  "version": "1.2.2",
   "websiteUrl": "https://agenticbotshq.com/",
   "repository": {
     "url": "https://github.com/talentohq/agenticbotshq-plugin",

@@ -1,7 +1,7 @@
 {
   "name": "agenticbotshq",
-  "version": "1.2.0",
-  "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to your bot. Connects to the hosted AgenticBotsHQ server.",
+  "version": "1.2.2",
+  "description": "Run your contacts, companies, deals, invoices, quotes, expenses, projects, bookings, and hours by talking to your bot. Connects to the hosted AgenticBotsHQ server.",
   "author": {
     "name": "TalentoHQ",
     "email": "info@talentohq.com"
@@ -15,7 +15,6 @@
     "expenses",
     "projects",
     "booking",
-    "documents",
     "time-tracking",
     "small-business"
   ],

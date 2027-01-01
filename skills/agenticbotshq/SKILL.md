@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
 description: Run a small business's clients, invoices, quotes, expenses, proposals, projects, appointments, documents, and hours in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a client, draft or issue an invoice, record a payment, create a quote, log an expense or supplier bill, track a proposal or deal, organize a project, book an appointment, file a document, log hours, or summarize the month.
-version: 1.2.1
+version: 1.2.2
 metadata:
   openclaw:
     requires: {}
@@ -69,7 +69,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 
 **Invoices**
 - `create_invoice` (`customer_name`, `invoice_lines` with `item_name`, `quantity`, `unit_price`, `tax_percentage`): preview with totals, then confirm.
-- `edit_invoice` by `invoice_id`; change or remove lines by `invoice_line_id` from `get_invoice`.
+- `edit_invoice` by `invoice_id`; change or remove a line with `invoice_lines` containing `id`, the line's id shown by `get_invoice`.
 - `send_invoice` (`invoice_id`): only after the owner's explicit yes.
 - PDF: `get_invoice` returns a PDF download URL valid for 15 minutes.
 - Payment: `record_invoice_payment` (`invoice_number`, optional `amount`, `paid_on`, `bank_account_name`). Payments can only be recorded against issued invoices, not drafts.
@@ -89,7 +89,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 
 **Projects and tasks**
 - `create_project`, `create_task` (`project_name`, `assigned_employees`), `update_task`. Mark done by moving the task to the "Completed" list, or with `progress: 100`.
-- `delete_project` deletes a project from the bot.
+- `delete_project` deletes a project and also deletes that project's tasks. Confirm with the user first.
 - Open tasks: `list_employee_tasks` with `scope: "all"`, optionally `project_name`.
 
 **Documents**
