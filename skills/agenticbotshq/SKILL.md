@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
 description: Run a small business's customers and contacts, deals, invoices with preview and PDF, payments on issued invoices, quotes, expenses, projects and tasks, time tracking, booking on existing calendars, and monthly summary in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a customer or contact, track a deal, draft or issue an invoice, record a payment on an issued invoice, create a quote, log an expense, organize a project or task, log hours, book on an existing calendar, or summarize the month.
-version: 1.2.3
+version: 1.2.4
 metadata:
   openclaw:
     requires: {}
@@ -98,8 +98,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 
 **Time tracking**
 - `get_employee_current_activity`, `start_activity`, `stop_activity`, `list_clock_ins` (summary shows total hours), `update_clock_in`, `create_clock_in`.
-- Stopping a timer within the first minute can fail and lose the entry. For very short work, log the time manually with `create_clock_in`.
-- If stopping right after starting fails with "An error occurred while stopping activity", check whether the run was recorded before telling the owner.
+- Timer entries under 1 minute are ignored by design. Tell the user that, and log very short work manually with `create_clock_in` if they want it recorded.
 
 **Monthly overview**
 - `get_business_summary` (optional `start_date`, `end_date`): issued sales, drafts, cash collected, unpaid and overdue, quotes, supplier bills, expenses, pipeline.

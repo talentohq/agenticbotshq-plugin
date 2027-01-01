@@ -33,7 +33,7 @@ Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/a
 - **Quotes:** create and edit a quote, show you the preview, and download the quote PDF. Once the quote is approved, the bot can send the client an acceptance link after you confirm.
 - **Expenses:** log expenses and list them.
 - **Projects and tasks:** create projects, add tasks, mark a task done by moving it to the Completed list, and delete a project after you confirm.
-- **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned. For very short work, log the time manually, because stopping a timer within the first minute can fail and lose the entry.
+- **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned. Timer entries under 1 minute are ignored by design. The bot should tell you that, and log very short work manually if you want it recorded.
 - **Booking:** list existing calendars, check free slots, and book an appointment on an existing calendar. Booking uses the calendar name. The bot confirms before cancelling an appointment. Setting up booking calendars and booking links is done in the web app.
 - **Monthly summary:** issued sales, cash collected, unpaid and overdue invoices, quotes, expenses, and pipeline.
 

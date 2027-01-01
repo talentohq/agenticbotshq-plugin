@@ -3,7 +3,7 @@
   "name": "com.agenticbotshq/mcp",
   "title": "AgenticBotsHQ",
   "description": "Customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and time tracking.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "websiteUrl": "https://agenticbotshq.com/",
   "repository": {
     "url": "https://github.com/talentohq/agenticbotshq-plugin",
