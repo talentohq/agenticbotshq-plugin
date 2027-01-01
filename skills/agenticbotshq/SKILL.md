@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
 description: Run a small business's clients, invoices, quotes, expenses, proposals, projects, appointments, documents, and hours in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a client, draft or issue an invoice, record a payment, create a quote, log an expense or supplier bill, track a proposal or deal, organize a project, book an appointment, file a document, log hours, or summarize the month.
-version: 1.2.0
+version: 1.2.1
 metadata:
   openclaw:
     requires: {}
@@ -63,7 +63,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 - `create_quote` (`customer_name`, `quote_lines`, or `opportunity_id` to prefill from a deal). Edit with `edit_quote` using `quote_line_id` values from `get_quote`.
 - `transition_quote`: `submit`, `approve`, then `accept` or `decline`.
 - `get_quote` returns a PDF download URL valid for 15 minutes.
-- `send_quote_acceptance_link` emails the client a page to accept the quote. Only after the owner's explicit yes.
+- `send_quote_acceptance_link` emails the client a page to accept the quote. The acceptance link only exists once the quote is approved, and it is emailed to the client. Only send it after the owner's explicit yes.
 - `convert_quote_to_invoice` turns an accepted quote into a draft invoice. `list_quotes`, `delete_quote` (drafts).
 - Quote line totals can include VAT. Report the quote totals exactly as returned.
 
@@ -72,7 +72,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 - `edit_invoice` by `invoice_id`; change or remove lines by `invoice_line_id` from `get_invoice`.
 - `send_invoice` (`invoice_id`): only after the owner's explicit yes.
 - PDF: `get_invoice` returns a PDF download URL valid for 15 minutes.
-- Payment: `record_invoice_payment` (`invoice_number`, optional `amount`, `paid_on`, `bank_account_name`).
+- Payment: `record_invoice_payment` (`invoice_number`, optional `amount`, `paid_on`, `bank_account_name`). Payments can only be recorded against issued invoices, not drafts.
 - Who owes me: `list_invoices` with `status: "sent"` and `response_format: "detailed"`, or `get_business_summary`. Hosted MCP clients can also use `payment_status` on `list_invoices`. CLI 1.0.14 rejects that filter.
 - Credit note: `create_invoice` with `invoice_kind: "rectification"`, `rectified_invoice_id`, negative `quantity`.
 - `delete_invoice` deletes an unnumbered draft.
@@ -83,12 +83,13 @@ Ask briefly what the business does, what they want help with, and whether to add
 - Receipts and documents can be attached when an MCP chat host passes the files. The CLI could not upload them. Never pass file paths or guessed references; unknown references are rejected.
 
 **Appointments**
-- `list_booking_calendars` for calendar names and public booking URLs.
+- List calendars first with `list_booking_calendars`, then pass the calendar name. A calendar slug such as `30-min-discovery-call` is rejected; the calendar's name works.
 - `list_appointment_slots` (`calendar_name`, `start_date`, `end_date`).
 - `create_appointment`: saves immediately as confirmed. `manage_appointment` approve, decline or cancel: preview, guest is emailed.
 
 **Projects and tasks**
-- `create_project`, `create_task` (`project_name`, `assigned_employees`), `update_task`. Mark done with `progress: 100`; moving to the "Completed" list did not complete the task in testing.
+- `create_project`, `create_task` (`project_name`, `assigned_employees`), `update_task`. Mark done by moving the task to the "Completed" list, or with `progress: 100`.
+- `delete_project` deletes a project from the bot.
 - Open tasks: `list_employee_tasks` with `scope: "all"`, optionally `project_name`.
 
 **Documents**
@@ -97,6 +98,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 
 **Time tracking**
 - `get_employee_current_activity`, `start_activity`, `stop_activity`, `list_clock_ins` (summary shows total hours), `update_clock_in`, `create_clock_in`.
+- Stopping a timer within the first minute can fail and lose the entry. For very short work, log the time manually with `create_clock_in`.
 - If stopping right after starting fails with "An error occurred while stopping activity", check whether the run was recorded before telling the owner.
 
 **Monthly overview**
@@ -108,7 +110,7 @@ Ask briefly what the business does, what they want help with, and whether to add
 - Default VAT rates and enabling or disabling modules.
 - Creating booking calendars and changing availability.
 - Filing documents, receipts or a logo when the assistant cannot pass attachments (including from the talento CLI).
-- Deleting clients, contacts, deals, projects or tasks.
+- Deleting clients, contacts, deals, or tasks.
 - Subscription and billing.
 
 HR and people-management features and accounting reports are not part of AgenticBotsHQ.

@@ -28,14 +28,14 @@ Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/a
 
 - **Company settings:** read legal details, currency, tax rates, numbering, and bank accounts, and fill in missing company details, a bank account, and invoice numbering.
 - **Clients and contacts (CRM):** add and update clients and contacts, keep leads moving, add notes, and see today's follow-ups.
-- **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft and its lines, look up invoices and who has paid, record a payment, download the invoice PDF, and issue a draft only after you confirm.
-- **Quotes:** create and edit a quote, show you the preview, download the quote PDF, email an acceptance link only after you confirm, and turn an accepted quote into a draft invoice.
+- **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft and its lines, look up invoices and who has paid, record a payment on an issued invoice, download the invoice PDF, and issue a draft only after you confirm.
+- **Quotes:** create and edit a quote, show you the preview, download the quote PDF, and turn an accepted quote into a draft invoice. After the quote is approved, an acceptance link exists and can be emailed to the client, only after you confirm.
 - **Expenses and suppliers:** log expenses, record supplier bills, and keep purchase orders. A receipt can be attached when the chat host passes the file.
 - **Proposals:** log a proposal as a deal with the client and amount, update it and its lines, see which proposals are still open, mark it won or lost, and turn a won deal into a draft invoice.
-- **Projects and tasks:** create projects, add tasks and deadlines, and keep a private to-do list.
-- **Appointments:** list your booking calendars, check free slots, book an appointment, and approve, decline, or cancel one after you confirm. Setting up booking calendars and booking links is done in the web app.
+- **Projects and tasks:** create projects, add tasks and deadlines, mark a task done by moving it to the Completed list, delete a project, and keep a private to-do list.
+- **Appointments:** list your booking calendars, check free slots, book an appointment, and approve, decline, or cancel one after you confirm. Booking uses the calendar name. Setting up booking calendars and booking links is done in the web app.
 - **Documents:** file a PDF or image when the chat host passes the attached file, with a clear name and category, then find and download filed documents.
-- **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned.
+- **Time tracking:** clock in and out and review recorded hours, once a work schedule is assigned. For very short work, log the time manually, because stopping a timer within the first minute can fail and lose the entry.
 - **Monthly summary:** issued sales, cash collected, unpaid and overdue invoices, quotes, supplier bills, expenses, and pipeline.
 
 ## Connect your bot
