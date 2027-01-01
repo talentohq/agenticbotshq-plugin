@@ -3,7 +3,7 @@
   "name": "com.agenticbotshq/mcp",
   "title": "AgenticBotsHQ",
   "description": "CRM, invoicing, expenses, proposals, projects, bookings, documents, and time tracking.",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "websiteUrl": "https://agenticbotshq.com/",
   "repository": {
     "url": "https://github.com/talentohq/agenticbotshq-plugin",

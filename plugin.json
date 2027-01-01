@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agenticbotshq",
-  "version": "1.0.0",
-  "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to your AI bot.",
+  "version": "1.2.0",
+  "description": "Run your clients, invoices, quotes, expenses, proposals, projects, appointments, documents, and hours by talking to your AI bot.",
   "author": {
     "name": "TalentoHQ",
     "email": "info@talentohq.com",
@@ -25,8 +25,8 @@
     "com.openai": {
       "interface": {
         "displayName": "AgenticBotsHQ",
-        "shortDescription": "Clients, invoices, expenses, projects, bookings, and hours, handled by your bot",
-        "longDescription": "Connect AgenticBotsHQ so your bot can add clients and contacts, track leads and proposals, prepare draft invoices and show you the totals before anything is issued, log expenses and supplier bills, organize projects and tasks, book appointments on your booking calendars, file documents you attach in chat, and record working hours. Your bot shows a preview before saving invoices, supplier bills, and purchase orders, and waits for your OK before issuing an invoice.",
+        "shortDescription": "Clients, invoices, quotes, expenses, projects, bookings, and hours, handled by your bot",
+        "longDescription": "Connect AgenticBotsHQ so your bot can add clients and contacts, read and update company settings, track leads and proposals, create quotes with a PDF and acceptance link, prepare draft invoices and show you the totals before anything is issued, edit invoice and deal lines, record payments, download invoice PDFs, log expenses and supplier bills, organize projects and tasks, book appointments on your booking calendars, file documents you attach in chat, record working hours, and summarize the month. Your bot shows a preview before saving invoices and quotes, and waits for your OK before issuing an invoice or sending a quote acceptance link.",
         "developerName": "TalentoHQ",
         "category": "Productivity",
         "capabilities": [

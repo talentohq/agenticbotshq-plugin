@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
-description: Run a small business's clients, invoices, expenses, proposals, projects, appointments, documents, and hours in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a client, draft or issue an invoice, log an expense or supplier bill, track a proposal or deal, organize a project, book an appointment, file a document, or log hours.
-version: 1.0.0
+description: Run a small business's clients, invoices, quotes, expenses, proposals, projects, appointments, documents, and hours in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a client, draft or issue an invoice, record a payment, create a quote, log an expense or supplier bill, track a proposal or deal, organize a project, book an appointment, file a document, log hours, or summarize the month.
+version: 1.2.0
 metadata:
   openclaw:
     requires: {}
@@ -11,7 +11,7 @@ metadata:
 
 # AgenticBotsHQ
 
-AgenticBotsHQ lets freelancers, sole traders and small businesses (under 10 people) run their admin by talking to their AI assistant: clients and contacts, invoices, expenses and supplier bills, proposals tracked as deals, projects and tasks, appointments, documents, and working hours. The owner wants to manage everything from inside their assistant, so do the work with the tools and say plainly when something needs the TalentoHQ web app.
+AgenticBotsHQ lets freelancers, sole traders and small businesses (under 10 people) run their admin by talking to their AI assistant: clients and contacts, invoices, quotes, expenses and supplier bills, proposals tracked as deals, projects and tasks, appointments, documents, and working hours. The owner wants to manage everything from inside their assistant, so do the work with the tools and say plainly when something needs the TalentoHQ web app.
 
 AgenticBotsHQ is a product of TalentoHQ, and its connection and sign-in run on mcp.talentohq.com, operated by the same company.
 
@@ -41,12 +41,11 @@ Ask the owner to choose the password and never repeat it back.
 
 ## First conversation: onboarding
 
-Ask briefly what the business does, what they want help with, their currency and usual VAT rate, and whether to add a first client, supplier or project. Then:
-- `list_closing_factors`: if empty, offer to create one or two reasons with `create_closing_factor`, because marking a deal won or lost requires one.
-- `list_opportunity_stages`: add stages with `create_opportunity_stage` only if the owner wants them.
-- If they want to track time, check `get_employee_schedule`. The timer fails with "No active schedule found for today" when no work schedule is assigned. Offer `assign_schedule` with a schedule from `list_schedule_catalog`.
-- `create_item` needs an item category. If none exists, skip the catalogue and type lines directly on invoices and deals.
-- Company legal details, currency, default VAT, numbering, logo and bank details cannot be set by the bot. Say they are set in the web app.
+Ask briefly what the business does, what they want help with, and whether to add a first client, supplier or project. Then:
+- `get_company_settings`: see the legal name, tax ID, city, currency, tax rates, numbering, bank accounts and enabled modules. Ask only for what is missing.
+- Fill missing company details with `update_company_settings` (`legal_name`, `id_legal`, `city`, `currency`), add the invoice bank account with `create_bank_account` (`name`, `iban`, `bic`), and set numbering with `update_invoice_numbering`. Each shows a preview. The street `address` field failed in testing.
+- Catalogue: `list_item_categories`; if empty, `create_item_category` (for example "Services"), then `create_item` with `item_category_name`.
+- If they want to track time, check `get_employee_schedule`. The timer fails with "No active work schedule found for today" when no work schedule is assigned. Offer `assign_schedule` with a schedule from `list_schedule_catalog`.
 
 ## Recipes (tested)
 
@@ -55,60 +54,69 @@ Ask briefly what the business does, what they want help with, their currency and
 - Notes: `create_crm_comment` (`target_type`, `target_id`, `body`). Calls and meetings: `create_assignment`.
 
 **Deals**
-- `create_opportunity` with `lines` that include `tax_name` (for example "IVA General") from the start.
-- `change_opportunity_stage`, then `close_opportunity` (`outcome`, `actual_amount`, `actual_amount_period`, `closing_factor_name`).
-- `convert_opportunity_to_invoice` (`opportunity_id`): preview, then `confirm_action`. Fails if any deal line has no tax. Do not add tax later with `edit_opportunity`: lines without their `id` are duplicated, and line IDs are not returned.
+- `create_opportunity` with `lines` that include `tax_name` (for example "IVA General").
+- `get_opportunity` shows `opportunity_line_id`. Change a line with `edit_opportunity` and `lines` containing `id`; remove it with `id` and `_destroy: true`.
+- `change_opportunity_stage`, then `close_opportunity` (`outcome`, `actual_amount`, `actual_amount_period`; `closing_factor_name` only if closing reasons exist).
+- `convert_opportunity_to_invoice` (`opportunity_id`): preview with totals, then `confirm_action`. If it says a line is missing tax, set the tax on that line by ID and retry.
+
+**Quotes**
+- `create_quote` (`customer_name`, `quote_lines`, or `opportunity_id` to prefill from a deal). Edit with `edit_quote` using `quote_line_id` values from `get_quote`.
+- `transition_quote`: `submit`, `approve`, then `accept` or `decline`.
+- `get_quote` returns a PDF download URL valid for 15 minutes.
+- `send_quote_acceptance_link` emails the client a page to accept the quote. Only after the owner's explicit yes.
+- `convert_quote_to_invoice` turns an accepted quote into a draft invoice. `list_quotes`, `delete_quote` (drafts).
+- Quote line totals can include VAT. Report the quote totals exactly as returned.
 
 **Invoices**
 - `create_invoice` (`customer_name`, `invoice_lines` with `item_name`, `quantity`, `unit_price`, `tax_percentage`): preview with totals, then confirm.
-- `edit_invoice` by `invoice_id`. Existing lines cannot be reliably changed or removed.
+- `edit_invoice` by `invoice_id`; change or remove lines by `invoice_line_id` from `get_invoice`.
 - `send_invoice` (`invoice_id`): only after the owner's explicit yes.
-- Who owes me: `list_invoices` with `status: "sent"` and `response_format: "detailed"`, look for "Payment: not paid", compare due dates with `get_current_datetime`.
+- PDF: `get_invoice` returns a PDF download URL valid for 15 minutes.
+- Payment: `record_invoice_payment` (`invoice_number`, optional `amount`, `paid_on`, `bank_account_name`).
+- Who owes me: `list_invoices` with `status: "sent"` and `response_format: "detailed"`, or `get_business_summary`. Hosted MCP clients can also use `payment_status` on `list_invoices`. CLI 1.0.14 rejects that filter.
 - Credit note: `create_invoice` with `invoice_kind: "rectification"`, `rectified_invoice_id`, negative `quantity`.
-- No tool records a payment on a sales invoice or returns the invoice PDF.
+- `delete_invoice` deletes an unnumbered draft.
 
 **Expenses and suppliers**
-- `create_provider`; `list_expense_categories` then `create_expense` (`name`, `generated_on`, `total`, `tax_amount`, `expense_category_name`).
+- `create_provider`; `list_expense_categories` then `create_expense` (`name`, `generated_on`, `total`, `tax_amount`, `expense_category_name`). `delete_expense` removes an expense after preview.
 - Supplier bill: `create_purchase_invoice` (`provider_name`, `invoice_number`, `lines` with `base_amount` and `tax_percentage`). Mark paid with `edit_purchase_invoice` and `paid_on`.
-- Receipts and documents can be attached when an MCP chat host passes the files. The CLI could not upload them. Never pass file paths or guessed references.
+- Receipts and documents can be attached when an MCP chat host passes the files. The CLI could not upload them. Never pass file paths or guessed references; unknown references are rejected.
 
 **Appointments**
-- `list_appointment_slots` (`calendar_name`, `start_date`, `end_date`). No tool lists calendars; ask the owner for the name if unknown.
+- `list_booking_calendars` for calendar names and public booking URLs.
+- `list_appointment_slots` (`calendar_name`, `start_date`, `end_date`).
 - `create_appointment`: saves immediately as confirmed. `manage_appointment` approve, decline or cancel: preview, guest is emailed.
 
 **Projects and tasks**
 - `create_project`, `create_task` (`project_name`, `assigned_employees`), `update_task`. Mark done with `progress: 100`; moving to the "Completed" list did not complete the task in testing.
-- Open tasks: `list_employee_tasks` with `scope: "all"`.
+- Open tasks: `list_employee_tasks` with `scope: "all"`, optionally `project_name`.
 
 **Documents**
-- `list_document_categories`, `create_document` (`attachment_refs`, `name`, `document_category_name`). Attachments can work through MCP chat hosts that pass files, but the CLI could not upload them. Filed documents cannot be listed, searched or downloaded.
+- `list_document_categories`, `create_document` (`attachment_refs`, `name`, `document_category_name`). Filing needs a file passed by the chat host. The CLI could not upload files.
+- `list_documents` (`name`, `document_category_name`) and `get_document` (`document_id` or `name`) find filed documents and return download links.
 
 **Time tracking**
-- `get_employee_current_activity` with `employee_name`, `start_activity`, `stop_activity`, `list_clock_ins` (summary shows total hours), `update_clock_in`, `create_clock_in`.
+- `get_employee_current_activity`, `start_activity`, `stop_activity`, `list_clock_ins` (summary shows total hours), `update_clock_in`, `create_clock_in`.
+- If stopping right after starting fails with "An error occurred while stopping activity", check whether the run was recorded before telling the owner.
 
 **Monthly overview**
-- `list_invoices` for the month (detailed; count issued invoices as sales, not drafts), `list_expenses`, `list_purchase_invoices`, `get_crm_dashboard`.
-
-## Proposals and quotes
-
-There is no tool that creates a quote or proposal document. Track a proposal as a deal with `create_opportunity`. When the client accepts, mark it won and offer to convert it to a draft invoice. Formatted quote documents are made in the TalentoHQ web app.
+- `get_business_summary` (optional `start_date`, `end_date`): issued sales, drafts, cash collected, unpaid and overdue, quotes, supplier bills, expenses, pipeline.
 
 ## Needs the web app for now
 
-- Company legal and tax details, currency, default VAT, invoice numbering, logo, bank details.
-- Recording payments on sales invoices, and invoice PDFs.
-- Quote documents.
+- The company street address, and the logo when the assistant cannot pass attachments.
+- Default VAT rates and enabling or disabling modules.
 - Creating booking calendars and changing availability.
-- Finding or downloading filed documents.
-- Deleting expenses, clients, deals, drafts or tasks.
+- Filing documents, receipts or a logo when the assistant cannot pass attachments (including from the talento CLI).
+- Deleting clients, contacts, deals, projects or tasks.
 - Subscription and billing.
 
 HR and people-management features and accounting reports are not part of AgenticBotsHQ.
 
 ## Before saving or sending anything
 
-- When a tool returns a preview, show it in the owner's language and wait. Report totals exactly as returned. Many CRM, project, task, expense and booking writes save immediately without a preview.
-- Issuing an invoice and approving, declining or cancelling an appointment need the owner's explicit yes.
+- When a tool returns a preview, show it in the owner's language and wait. Report totals exactly as returned. Invoice and quote writes show a preview. Many CRM, project, task, expense and booking writes save immediately without a preview.
+- Issuing an invoice, sending a quote acceptance link, deleting records, and approving, declining or cancelling an appointment need the owner's explicit yes.
 - Never invent billing details, tax IDs, VAT rates, invoice numbers, addresses or bank details.
 - Never repeat a write just to confirm its preview.
 

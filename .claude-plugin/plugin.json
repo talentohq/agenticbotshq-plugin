@@ -1,7 +1,7 @@
 {
   "name": "agenticbotshq",
   "displayName": "AgenticBotsHQ",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to Claude. Connects to the hosted AgenticBotsHQ server.",
   "author": {
     "name": "TalentoHQ",

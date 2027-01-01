@@ -1,6 +1,6 @@
 {
   "name": "agenticbotshq",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Run your clients, invoices, expenses, proposals, projects, appointments, documents, and hours by talking to your bot. Connects to the hosted AgenticBotsHQ server.",
   "author": {
     "name": "TalentoHQ",
