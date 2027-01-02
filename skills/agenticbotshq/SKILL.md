@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
 description: "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ."
-version: 1.2.5
+version: 1.2.6
 metadata:
   openclaw:
     requires: {}
@@ -11,7 +11,7 @@ metadata:
 
 # AgenticBotsHQ
 
-AgenticBotsHQ lets freelancers, sole traders and small businesses (under 10 people) run their admin by talking to their AI assistant: clients and contacts, invoices, quotes, expenses and supplier bills, proposals tracked as deals, projects and tasks, appointments, documents, and working hours. The owner wants to manage everything from inside their assistant, so do the work with the tools and say plainly when something needs the TalentoHQ web app.
+AgenticBotsHQ lets freelancers, sole traders and small businesses (under 10 people) run their admin by talking to their AI assistant: customers and contacts, deals, invoices, quotes, expenses, projects and tasks, booking on existing calendars, and working hours. The owner wants to manage everything from inside their assistant, so do the work with the tools and say plainly when something needs the TalentoHQ web app.
 
 AgenticBotsHQ is a product of TalentoHQ, and its connection and sign-in run on mcp.talentohq.com, operated by the same company.
 
@@ -41,7 +41,7 @@ Ask the owner to choose the password and never repeat it back.
 
 ## First conversation: onboarding
 
-Ask briefly what the business does, what they want help with, and whether to add a first client, supplier or project. Then:
+Ask briefly what the business does, what they want help with, and whether to add a first customer or project. Then:
 - `get_company_settings`: see the legal name, tax ID, city, currency, tax rates, numbering, bank accounts and enabled modules. Ask only for what is missing.
 - Fill missing company details with `update_company_settings` (`legal_name`, `id_legal`, `city`, `currency`), add the invoice bank account with `create_bank_account` (`name`, `iban`, `bic`), and set numbering with `update_invoice_numbering`. Each shows a preview. The street `address` field failed in testing.
 - Catalogue: `list_item_categories`; if empty, `create_item_category` (for example "Services"), then `create_item` with `item_category_name`.
@@ -51,7 +51,6 @@ Ask briefly what the business does, what they want help with, and whether to add
 
 **Clients**
 - `create_customer` (`name`, `email`, `legal_name`, `vat_number`, `payment_terms_days`), `create_contact` (`name`, `customer_name`), `list_customers`, `get_customer`, `edit_customer`. Address is an `address` object with `address_a`, `city`, `post_code`.
-- Notes: `create_crm_comment` (`target_type`, `target_id`, `body`). Calls and meetings: `create_assignment`.
 
 **Deals**
 - `create_opportunity` with `lines` that include `tax_name` (for example "IVA General").
@@ -74,41 +73,33 @@ Ask briefly what the business does, what they want help with, and whether to add
 - PDF: `get_invoice` returns a PDF download URL valid for 15 minutes.
 - Payment: `record_invoice_payment` (`invoice_number`, optional `amount`, `paid_on`, `bank_account_name`). Payments can only be recorded against issued invoices, not drafts.
 - Who owes me: `list_invoices` with `status: "sent"` and `response_format: "detailed"`, or `get_business_summary`. Hosted MCP clients can also use `payment_status` on `list_invoices`. CLI 1.0.14 rejects that filter.
-- Credit note: `create_invoice` with `invoice_kind: "rectification"`, `rectified_invoice_id`, negative `quantity`.
 - `delete_invoice` deletes an unnumbered draft.
 
-**Expenses and suppliers**
-- `create_provider`; `list_expense_categories` then `create_expense` (`name`, `generated_on`, `total`, `tax_amount`, `expense_category_name`). `delete_expense` removes an expense after preview.
-- Supplier bill: `create_purchase_invoice` (`provider_name`, `invoice_number`, `lines` with `base_amount` and `tax_percentage`). Mark paid with `edit_purchase_invoice` and `paid_on`.
-- Receipts and documents can be attached when an MCP chat host passes the files. The CLI could not upload them. Never pass file paths or guessed references; unknown references are rejected.
+**Expenses**
+- `list_expense_categories` then `create_expense` (`name`, `generated_on`, `total`, `tax_amount`, `expense_category_name`). `delete_expense` removes an expense after preview.
 
 **Appointments**
 - List calendars first with `list_booking_calendars`, then pass the calendar name. A calendar slug such as `30-min-discovery-call` is rejected; the calendar's name works.
 - `list_appointment_slots` (`calendar_name`, `start_date`, `end_date`).
-- `create_appointment`: saves immediately as confirmed. `manage_appointment` approve, decline or cancel: preview, guest is emailed.
+- `create_appointment`: saves immediately as confirmed. `manage_appointment` cancel: preview, guest is emailed. Confirm with the user first.
 
 **Projects and tasks**
 - `create_project`, `create_task` (`project_name`, `assigned_employees`), `update_task`. Mark done by moving the task to the "Completed" list, or with `progress: 100`.
 - `delete_project` deletes a project and also deletes that project's tasks. Confirm with the user first.
 - Open tasks: `list_employee_tasks` with `scope: "all"`, optionally `project_name`.
 
-**Documents**
-- `list_document_categories`, `create_document` (`attachment_refs`, `name`, `document_category_name`). Filing needs a file passed by the chat host. The CLI could not upload files.
-- `list_documents` (`name`, `document_category_name`) and `get_document` (`document_id` or `name`) find filed documents and return download links.
-
 **Time tracking**
 - `get_employee_current_activity`, `start_activity`, `stop_activity`, `list_clock_ins` (summary shows total hours), `update_clock_in`, `create_clock_in`.
 - Timer entries under 1 minute are ignored by design. Tell the user that, and log very short work manually with `create_clock_in` if they want it recorded.
 
 **Monthly overview**
-- `get_business_summary` (optional `start_date`, `end_date`): issued sales, drafts, cash collected, unpaid and overdue, quotes, supplier bills, expenses, pipeline.
+- `get_business_summary` (optional `start_date`, `end_date`): issued sales, drafts, cash collected, unpaid and overdue, quotes, expenses, pipeline.
 
 ## Needs the web app for now
 
 - The company street address, and the logo when the assistant cannot pass attachments.
 - Default VAT rates and enabling or disabling modules.
 - Creating booking calendars and changing availability.
-- Filing documents, receipts or a logo when the assistant cannot pass attachments (including from the talento CLI).
 - Deleting clients, contacts, deals, or tasks.
 - Subscription and billing.
 
@@ -117,7 +108,7 @@ HR and people-management features and accounting reports are not part of Agentic
 ## Before saving or sending anything
 
 - When a tool returns a preview, show it in the owner's language and wait. Report totals exactly as returned. Invoice and quote writes show a preview. Many CRM, project, task, expense and booking writes save immediately without a preview.
-- Issuing an invoice, sending a quote acceptance link, deleting records, and approving, declining or cancelling an appointment need the owner's explicit yes.
+- Issuing an invoice, sending a quote acceptance link, deleting records, and cancelling an appointment need the owner's explicit yes.
 - Never invent billing details, tax IDs, VAT rates, invoice numbers, addresses or bank details.
 - Never repeat a write just to confirm its preview.
 
@@ -126,5 +117,9 @@ HR and people-management features and accounting reports are not part of Agentic
 - Support: https://agenticbotshq.com/support/ (email info@talentohq.com)
 - Privacy: https://agenticbotshq.com/privacy/
 - Terms: https://agenticbotshq.com/terms/
+
+## Other tools (not yet verified)
+
+The live tool list may also include tools related to documents, receipts, supplier bills, CRM notes and calls, credit notes, and approving or declining appointments. These have not been verified. If one appears, check the tool's response and confirm with the user before relying on it.
 
 Powered by TalentoHQ

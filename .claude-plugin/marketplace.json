@@ -10,8 +10,8 @@
     {
       "name": "agenticbotshq",
       "source": "./",
-      "description": "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ.",
-      "version": "1.2.5",
+      "description": "Invoicing for European freelancers and micro businesses, usable worldwide: Claude prepares invoices with VAT and PDFs, and tracks expenses and payments on sent invoices.",
+      "version": "1.2.6",
       "author": {
         "name": "TalentoHQ"
       },
