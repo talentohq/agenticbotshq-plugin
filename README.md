@@ -24,7 +24,7 @@ Watch the demo video: [agenticbotshq-demo-en.mp4](https://github.com/talentohq/a
 
 ## What your bot can do
 
-- **Customers and contacts:** add and update customers and contacts, and add notes.
+- **Customers and contacts:** add and update customers and contacts.
 - **Deals:** log a deal with the customer and amount, update it and its lines, see which deals are still open, mark it won or lost, and turn a won deal into a draft invoice.
 - **Invoices:** prepare a draft invoice and show you the exact totals, edit a draft and its lines, download the invoice PDF, and issue a draft only after you confirm.
 - **Payments:** record a payment on an issued invoice.
