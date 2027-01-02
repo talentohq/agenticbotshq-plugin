@@ -2,9 +2,7 @@
 
 [Start 14-day free trial](https://talentohq.com/signup-redirect?locale=en&bundle=agentic-bots)
 
-Run your business by talking to your bot. AgenticBotsHQ gives freelancers, sole traders, and small businesses under 10 people one place for customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and hours. The bot replies in the user's language. Some default labels in the app are still in Spanish. It shows you a preview before saving invoices and quotes, and waits for your OK before issuing an invoice or sending a quote acceptance link.
-
-You can start with a 14-day free trial and no credit card. After that it costs €10 a month or €100 a year, flat. There are no AI charges, because you bring the bot you already use.
+AgenticBotsHQ is invoicing software for European freelancers and micro businesses, run by your own AI bot. Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ.
 
 ## See it in action
 

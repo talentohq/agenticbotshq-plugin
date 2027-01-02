@@ -1,6 +1,6 @@
 {
   "name": "agenticbotshq",
-  "description": "AgenticBotsHQ plugin for Claude: customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and hours.",
+  "description": "Invoicing for European freelancers and micro businesses: invoices with VAT, expenses, and quotes",
   "owner": {
     "name": "TalentoHQ",
     "email": "info@talentohq.com",
@@ -10,8 +10,8 @@
     {
       "name": "agenticbotshq",
       "source": "./",
-      "description": "Run your customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and hours by talking to Claude.",
-      "version": "1.2.4",
+      "description": "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ.",
+      "version": "1.2.5",
       "author": {
         "name": "TalentoHQ"
       },

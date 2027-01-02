@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agenticbotshq",
-  "version": "1.2.4",
-  "description": "Run your customers, contacts, deals, invoices, quotes, expenses, projects, bookings, and hours by talking to your AI bot.",
+  "version": "1.2.5",
+  "description": "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ.",
   "author": {
     "name": "TalentoHQ",
     "email": "info@talentohq.com",
@@ -24,8 +24,8 @@
     "com.openai": {
       "interface": {
         "displayName": "AgenticBotsHQ",
-        "shortDescription": "Customers, contacts, invoices, quotes, expenses, projects, bookings, and hours, handled by your bot",
-        "longDescription": "Connect AgenticBotsHQ so your bot can manage customers and contacts, track deals, prepare invoices with a preview and PDF, record payments on issued invoices, create quotes with a PDF, log expenses, organize projects and tasks, track time when a work schedule is set in the app, book on existing calendars, and summarize the month. Once a quote is approved, the bot can send the client an acceptance link after the owner confirms. Your bot shows a preview before saving invoices and quotes, and waits for your OK before issuing an invoice or sending a quote acceptance link.",
+        "shortDescription": "Invoicing for European freelancers and micro businesses: invoices with VAT, expenses, and quotes",
+        "longDescription": "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ.",
         "developerName": "TalentoHQ",
         "category": "Productivity",
         "capabilities": [

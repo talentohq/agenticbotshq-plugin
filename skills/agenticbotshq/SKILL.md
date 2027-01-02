@@ -1,7 +1,7 @@
 ---
 name: agenticbotshq
-description: Run a small business's customers and contacts, deals, invoices with preview and PDF, payments on issued invoices, quotes, expenses, projects and tasks, time tracking, booking on existing calendars, and monthly summary in AgenticBotsHQ through the hosted AgenticBotsHQ connection. Use when the user mentions AgenticBotsHQ, or asks their bot to add a customer or contact, track a deal, draft or issue an invoice, record a payment on an issued invoice, create a quote, log an expense, organize a project or task, log hours, book on an existing calendar, or summarize the month.
-version: 1.2.4
+description: "Invoicing for European freelancers and micro businesses: your AI bot creates invoices with VAT and PDFs, logs expenses, and records payments on sent invoices. Usable worldwide. 14-day no-card trial, then €10/mo or €100/yr flat, zero AI charges. Powered by TalentoHQ."
+version: 1.2.5
 metadata:
   openclaw:
     requires: {}
